@@ -1,4 +1,6 @@
 import 'dotenv/config';
+import '@nestjs/platform-express';
+import 'class-transformer';
 import { NestFactory } from '@nestjs/core';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import type { Request, Response } from 'express';
