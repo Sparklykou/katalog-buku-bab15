@@ -19,7 +19,7 @@ function parseCorsOrigins(): boolean | string[] {
 
   return raw
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 }
 

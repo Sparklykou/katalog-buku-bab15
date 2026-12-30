@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
 import './App.css'
 
-const API_BASE_URL = 'http://localhost:3000'
+const rawApiUrl = (import.meta.env.VITE_API_URL || '').trim()
+const API_BASE_URL = (rawApiUrl || 'http://localhost:3000').replace(/\/+$/, '')
 const BOOKS_API_URL = `${API_BASE_URL}/books`
 const AI_API_URL = `${API_BASE_URL}/ai/generate-description`
 const TOKEN_STORAGE_KEY = 'katalog_buku_token'
@@ -96,9 +97,15 @@ function AuthForm({ onAuthSuccess, authMessage }) {
         return
       }
 
+      if (!data?.access_token) {
+        setErrorMsg('Respons server tidak valid (token tidak ditemukan).')
+        return
+      }
+
       onAuthSuccess(data.access_token, data.user)
-    } catch {
-      setErrorMsg('Gagal menghubungi server backend.')
+    } catch (err) {
+      console.error('Auth request failed:', err)
+      setErrorMsg('Gagal menghubungkan backend. Periksa koneksi atau konfigurasi URL API.')
     } finally {
       setSubmitting(false)
     }
